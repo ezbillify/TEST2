@@ -1,0 +1,21 @@
+import api from "../utils/api";
+
+export const fetchTasks = async () => {
+  const response = await api.get("/tasks");
+  return response.data;
+};
+
+export const createTask = async (payload) => {
+  const response = await api.post("/tasks", payload);
+  return response.data;
+};
+
+export const updateTask = async (taskId, payload) => {
+  const response = await api.put(`/tasks/${taskId}`, payload);
+  return response.data;
+};
+
+export const deleteTask = async (taskId) => {
+  const response = await api.delete(`/tasks/${taskId}`);
+  return response.data;
+};
