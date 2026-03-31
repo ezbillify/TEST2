@@ -28,6 +28,15 @@ const findUserById = async (id) => {
   });
 };
 
+const findAllUsers = async () => {
+  return prisma.user.findMany({
+    orderBy: {
+      createdAt: "desc"
+    },
+    select: userSelect
+  });
+};
+
 const createUser = async ({ name, email, password, role = "USER" }) => {
   return prisma.user.create({
     data: {
@@ -40,9 +49,27 @@ const createUser = async ({ name, email, password, role = "USER" }) => {
   });
 };
 
+const updateUserById = async (id, data) => {
+  return prisma.user.update({
+    where: { id },
+    data,
+    select: userSelect
+  });
+};
+
+const deleteUserById = async (id) => {
+  return prisma.user.delete({
+    where: { id },
+    select: userSelect
+  });
+};
+
 module.exports = {
   createUser,
+  deleteUserById,
+  findAllUsers,
   findUserByEmail,
   findUserById,
+  updateUserById,
   userSelect
 };

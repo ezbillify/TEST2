@@ -1,5 +1,5 @@
-const TOKEN_KEY = "posturesense_token";
-const USER_KEY = "posturesense_user";
+const TOKEN_KEY = "test2_token";
+const USER_KEY = "test2_user";
 
 export const getStoredToken = () => localStorage.getItem(TOKEN_KEY);
 

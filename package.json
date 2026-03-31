@@ -1,5 +1,5 @@
 {
-  "name": "posturesense",
+  "name": "test2",
   "version": "1.0.0",
   "description": "Full-stack task management system with React, Express, and Supabase PostgreSQL.",
   "main": "server.js",
@@ -9,7 +9,9 @@
     "start": "node server.js",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:push": "prisma db push"
+    "prisma:push": "prisma db push",
+    "client:dev": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build"
   },
   "keywords": [
     "express",
